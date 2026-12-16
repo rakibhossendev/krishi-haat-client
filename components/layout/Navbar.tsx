@@ -25,13 +25,13 @@ function navLinkClasses(isActive: boolean): string {
     "relative text-sm font-medium transition-colors",
     isActive ? "text-primary" : "text-foreground/80 hover:text-primary",
     isActive &&
-      "after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-primary"
+    "after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-primary"
   )
 }
 
 export function Navbar() {
   const pathname = usePathname()
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [ isMenuOpen, setIsMenuOpen ] = useState(false)
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
@@ -55,10 +55,18 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Button variant="outline" render={<Link href="/login" />}>
+          <Link
+            href="/login"
+            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+          >
             Login
-          </Button>
-          <Button render={<Link href="/register" />}>Register</Button>
+          </Link>
+          <Link
+            href="/register"
+            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Register
+          </Link>
         </div>
 
         <button
@@ -106,23 +114,21 @@ export function Navbar() {
               )
             })}
             <div className="mt-3 flex gap-3 border-t border-border pt-4">
-              <Button
-                variant="outline"
-                className="flex-1"
-                render={
-                  <Link href="/login" onClick={() => setIsMenuOpen(false)} />
-                }
+              <Link
+                href="/login"
+                className="inline-flex flex-1 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+                onClick={() => setIsMenuOpen(false)}
               >
                 Login
-              </Button>
-              <Button
-                className="flex-1"
-                render={
-                  <Link href="/register" onClick={() => setIsMenuOpen(false)} />
-                }
+              </Link>
+
+              <Link
+                href="/register"
+                className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                onClick={() => setIsMenuOpen(false)}
               >
                 Register
-              </Button>
+              </Link>
             </div>
           </nav>
         </div>

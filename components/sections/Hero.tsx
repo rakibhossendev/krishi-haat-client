@@ -67,21 +67,20 @@ export function Hero() {
             transition={{ duration: 0.55, delay: 0.24 }}
             className="mt-8 flex flex-wrap gap-4"
           >
-            <Button
-              size="lg"
-              className="h-11 gap-2 px-6 text-base"
-              render={<Link href="/batches" />}
+            <Link
+              href="/batches"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary px-6 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
             >
               Browse Harvests
-              <ArrowRight />
-            </Button>
-            <Button
-              size="lg"
-              className="h-11 gap-2 bg-warning px-6 text-base text-warning-foreground hover:bg-warning/90"
-              render={<Link href="/register" />}
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
+
+            <Link
+              href="/register"
+              className="inline-flex h-11 items-center justify-center rounded-md bg-warning px-6 text-base font-medium text-warning-foreground shadow-sm transition-colors hover:bg-warning/90"
             >
               Sell Your Harvest
-            </Button>
+            </Link>
           </motion.div>
         </div>
 
