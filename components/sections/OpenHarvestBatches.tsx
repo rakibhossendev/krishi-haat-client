@@ -34,8 +34,8 @@ function BatchCardSkeleton() {
 }
 
 export function OpenHarvestBatches() {
-  const [status, setStatus] = useState<LoadStatus>("loading")
-  const [batches, setBatches] = useState<Batch[]>([])
+  const [ status, setStatus ] = useState<LoadStatus>("loading")
+  const [ batches, setBatches ] = useState<Batch[]>([])
 
   const loadBatches = useCallback(async (): Promise<Batch[]> => {
     const data = await apiFetch<BatchListResponse>(
@@ -59,7 +59,7 @@ export function OpenHarvestBatches() {
     return () => {
       ignore = true
     }
-  }, [loadBatches])
+  }, [ loadBatches ])
 
   const retryBatches = useCallback(() => {
     setStatus("loading")
@@ -69,7 +69,7 @@ export function OpenHarvestBatches() {
         setStatus("success")
       })
       .catch(() => setStatus("error"))
-  }, [loadBatches])
+  }, [ loadBatches ])
 
   return (
     <section className="section-spacing border-t border-border">
@@ -79,10 +79,13 @@ export function OpenHarvestBatches() {
           title="Open Harvest Batches"
           description="The latest upcoming harvests you can reserve right now — available kilograms shrink as buyers pre-order."
           action={
-            <Button variant="outline" render={<Link href="/batches" />}>
+            <Link
+              href="/batches"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+            >
               View all
-              <ArrowRight />
-            </Button>
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
           }
         />
 
@@ -101,15 +104,23 @@ export function OpenHarvestBatches() {
               <span className="flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
                 <CircleAlert aria-hidden className="size-6" />
               </span>
+
               <h3 className="mt-4 font-heading text-xl">
                 Couldn&apos;t load harvest batches
               </h3>
+
               <p className="mt-2 max-w-md text-sm text-muted-foreground">
                 Something went wrong while fetching the latest batches. Please
                 try again.
               </p>
-              <Button variant="outline" className="mt-5" onClick={retryBatches}>
-                <RefreshCw />
+
+              <Button
+                variant="outline"
+                className="mt-5"
+                type="button"
+                onClick={retryBatches}
+              >
+                <RefreshCw aria-hidden className="size-4" />
                 Retry
               </Button>
             </div>
@@ -118,9 +129,12 @@ export function OpenHarvestBatches() {
               title="No open harvest batches yet"
               description="New harvests are posted by verified farmer groups — check back soon, or see how KrishiHaat works."
               action={
-                <Button render={<Link href="/about" />}>
+                <Link
+                  href="/about"
+                  className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                >
                   Learn how it works
-                </Button>
+                </Link>
               }
             />
           ) : (
