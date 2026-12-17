@@ -4,7 +4,7 @@ import Link from "next/link"
 import { motion } from "motion/react"
 import { ArrowRight, CalendarDays, MapPin, Wheat } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import type { Batch } from "@/types/batch"
 import { cn } from "@/lib/utils"
 
@@ -110,14 +110,16 @@ export function BatchCard({ batch, index = 0 }: BatchCardProps) {
             <Wheat aria-hidden className="size-3.5 shrink-0" />
             <span className="truncate">{batch.farmName}</span>
           </span>
-          <Button
-            size="sm"
-            className="shrink-0 rounded-full"
-            render={<Link href={`/batches/${batch._id}`} />}
+          <Link
+            href={`/batches/${batch._id}`}
+            className={cn(
+              buttonVariants({ size: "sm" }),
+              "shrink-0 rounded-full"
+            )}
           >
             View Details
             <ArrowRight />
-          </Button>
+          </Link>
         </div>
       </div>
     </motion.article>
