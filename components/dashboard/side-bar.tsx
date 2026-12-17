@@ -19,7 +19,9 @@ export function DashboardSidebar({ role }: SidebarProps) {
       {/* Sidebar Header */}
       <div className="flex h-16 shrink-0 items-center gap-2 border-b px-6">
         <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-          <Sprout className="size-5" />
+          <Link href={"/"}>
+            <Sprout className="size-5" />
+          </Link>
         </div>
 
         <div>
@@ -40,10 +42,12 @@ export function DashboardSidebar({ role }: SidebarProps) {
           {menu.map((item) => {
             const Icon = item.icon
 
-            const isActive =
-              item.href === "/dashboard"
-                ? pathname === item.href || pathname === `/dashboard/${role}`
-                : pathname === item.href || pathname.startsWith(`${item.href}/`)
+            // The index item (/dashboard/{role}) highlights only on an exact
+            // match so nested pages light up just their own menu entry.
+            const isIndexItem = item.href === `/dashboard/${role}`
+            const isActive = isIndexItem
+              ? pathname === item.href
+              : pathname === item.href || pathname.startsWith(`${item.href}/`)
 
             return (
               <Link
