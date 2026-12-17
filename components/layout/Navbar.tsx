@@ -6,7 +6,14 @@ import { useState } from "react"
 import { Menu, X } from "lucide-react"
 
 import { BrandLogo } from "@/components/layout/BrandLogo"
-import { Button } from "@/components/ui/button"
+import {
+  UserMenu,
+  resolveRole,
+  userInitials,
+} from "@/components/layout/UserMenu"
+import { useSignOut } from "@/hooks/use-sign-out"
+import { authClient } from "@/lib/auth-client"
+import { ROLE_LABELS } from "@/lib/constants"
 import { cn } from "@/lib/utils"
 
 const NAV_LINKS = [
@@ -25,13 +32,15 @@ function navLinkClasses(isActive: boolean): string {
     "relative text-sm font-medium transition-colors",
     isActive ? "text-primary" : "text-foreground/80 hover:text-primary",
     isActive &&
-    "after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-primary"
+      "after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:rounded-full after:bg-primary"
   )
 }
 
 export function Navbar() {
   const pathname = usePathname()
-  const [ isMenuOpen, setIsMenuOpen ] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const { data: session, isPending } = authClient.useSession()
+  const signOut = useSignOut()
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
@@ -55,18 +64,29 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/login"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
-          >
-            Login
-          </Link>
-          <Link
-            href="/register"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Register
-          </Link>
+          {isPending ? (
+            <div
+              aria-hidden="true"
+              className="size-9 animate-pulse rounded-full bg-muted"
+            />
+          ) : session?.user ? (
+            <UserMenu user={session.user} />
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+              >
+                Login
+              </Link>
+              <Link
+                href="/register"
+                className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Register
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -113,22 +133,69 @@ export function Navbar() {
                 </Link>
               )
             })}
-            <div className="mt-3 flex gap-3 border-t border-border pt-4">
-              <Link
-                href="/login"
-                className="inline-flex flex-1 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Login
-              </Link>
+            <div className="mt-3 flex flex-col gap-3 border-t border-border pt-4">
+              {isPending ? (
+                <div
+                  aria-hidden="true"
+                  className="h-16 animate-pulse rounded-xl bg-muted"
+                />
+              ) : session?.user ? (
+                <>
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground"
+                    >
+                      {userInitials(session.user.name)}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium">
+                        {session.user.name}
+                      </p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {ROLE_LABELS[resolveRole(session.user.role)]}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex gap-3">
+                    <Link
+                      href={`/dashboard/${resolveRole(session.user.role)}`}
+                      className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Dashboard
+                    </Link>
+                    <button
+                      type="button"
+                      className="inline-flex flex-1 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+                      onClick={() => {
+                        setIsMenuOpen(false)
+                        void signOut()
+                      }}
+                    >
+                      Log out
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="flex gap-3">
+                  <Link
+                    href="/login"
+                    className="inline-flex flex-1 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Login
+                  </Link>
 
-              <Link
-                href="/register"
-                className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Register
-              </Link>
+                  <Link
+                    href="/register"
+                    className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Register
+                  </Link>
+                </div>
+              )}
             </div>
           </nav>
         </div>

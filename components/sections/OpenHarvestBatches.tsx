@@ -34,8 +34,8 @@ function BatchCardSkeleton() {
 }
 
 export function OpenHarvestBatches() {
-  const [ status, setStatus ] = useState<LoadStatus>("loading")
-  const [ batches, setBatches ] = useState<Batch[]>([])
+  const [status, setStatus] = useState<LoadStatus>("loading")
+  const [batches, setBatches] = useState<Batch[]>([])
 
   const loadBatches = useCallback(async (): Promise<Batch[]> => {
     const data = await apiFetch<BatchListResponse>(
@@ -59,7 +59,7 @@ export function OpenHarvestBatches() {
     return () => {
       ignore = true
     }
-  }, [ loadBatches ])
+  }, [loadBatches])
 
   const retryBatches = useCallback(() => {
     setStatus("loading")
@@ -69,7 +69,7 @@ export function OpenHarvestBatches() {
         setStatus("success")
       })
       .catch(() => setStatus("error"))
-  }, [ loadBatches ])
+  }, [loadBatches])
 
   return (
     <section className="section-spacing border-t border-border">
