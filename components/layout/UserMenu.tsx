@@ -58,7 +58,7 @@ export function UserMenu({ user }: { user: MenuUser }) {
               {user.email}
             </p>
             <span className="mt-1.5 inline-flex rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground">
-              {ROLE_LABELS[ role ]}
+              {ROLE_LABELS[role]}
             </span>
           </DropdownMenuLabel>
         </DropdownMenuGroup>
@@ -69,7 +69,7 @@ export function UserMenu({ user }: { user: MenuUser }) {
           render={
             <Link
               href={`/dashboard/${role}`}
-              aria-label={`Open ${ROLE_LABELS[ role ]} dashboard`}
+              aria-label={`Open ${ROLE_LABELS[role]} dashboard`}
             />
           }
         >

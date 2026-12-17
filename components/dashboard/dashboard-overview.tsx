@@ -1,10 +1,4 @@
-
-import {
-  Users,
-  ShoppingBag,
-  Wallet,
-  Package,
-} from "lucide-react"
+import { Users, ShoppingBag, Wallet, Package } from "lucide-react"
 
 import { StatsCard } from "./stats-card"
 import { OverviewChart } from "./charts/overview-chart"
@@ -13,11 +7,9 @@ export function DashboardOverview() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold">
-          Dashboard Overview
-        </h1>
+        <h1 className="font-serif text-2xl font-bold">Dashboard Overview</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-         {`Here's what's happening with your marketplace.`}
+          {`Here's what's happening with your marketplace.`}
         </p>
       </div>
 

@@ -1,4 +1,3 @@
-
 import type { LucideIcon } from "lucide-react"
 import { ArrowDownRight, ArrowUpRight } from "lucide-react"
 
@@ -20,18 +19,14 @@ export function StatsCard({
   return (
     <div className="rounded-xl border bg-card p-5">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-muted-foreground">
-          {title}
-        </p>
+        <p className="text-sm text-muted-foreground">{title}</p>
 
         <div className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
           <Icon className="size-4" />
         </div>
       </div>
 
-      <h3 className="mt-4 text-2xl font-bold tracking-tight">
-        {value}
-      </h3>
+      <h3 className="mt-4 text-2xl font-bold tracking-tight">{value}</h3>
 
       <div className="mt-2 flex items-center gap-1 text-xs">
         {positive ? (
@@ -44,9 +39,7 @@ export function StatsCard({
           {change}
         </span>
 
-        <span className="text-muted-foreground">
-          from last month
-        </span>
+        <span className="text-muted-foreground">from last month</span>
       </div>
     </div>
   )

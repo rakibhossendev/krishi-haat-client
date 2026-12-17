@@ -1,4 +1,3 @@
-
 "use client"
 
 import {
@@ -54,11 +53,7 @@ export function OverviewChart() {
               tick={{ fontSize: 12 }}
             />
 
-            <YAxis
-              axisLine={false}
-              tickLine={false}
-              tick={{ fontSize: 12 }}
-            />
+            <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12 }} />
 
             <Tooltip />
 
