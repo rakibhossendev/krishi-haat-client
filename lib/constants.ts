@@ -6,11 +6,12 @@ import {
   Users,
   Package,
   ShoppingCart,
+  CreditCard,
   ChartNoAxesCombined,
-  Settings,
-  UserRound,
+  PlusCircle,
   ClipboardList,
-  Store,
+  Sprout,
+  UserRound,
 } from "lucide-react"
 
 /** Crop master-data categories — assignment: crops.category enum. */
@@ -111,64 +112,73 @@ export type DashboardMenuItem = {
 }
 
 export const DASHBOARD_MENU: DashboardMenuItem[] = [
+  // Overview
   {
     title: "Overview",
-    href: "/dashboard",
+    href: "/overview",
     icon: LayoutDashboard,
     roles: ["admin", "operator", "user"],
   },
+
+  // Admin
   {
-    title: "Users",
-    href: "/dashboard/admin/users",
+    title: "Manage Crops",
+    href: "/admin/crops",
+    icon: Sprout,
+    roles: ["admin"],
+  },
+  {
+    title: "Manage Users",
+    href: "/admin/users",
     icon: Users,
     roles: ["admin"],
   },
   {
-    title: "Products",
-    href: "/dashboard/admin/products",
+    title: "All Batches",
+    href: "/admin/batches",
     icon: Package,
     roles: ["admin"],
   },
   {
-    title: "Orders",
-    href: "/dashboard/admin/orders",
-    icon: ShoppingCart,
+    title: "Transactions",
+    href: "/admin/transactions",
+    icon: CreditCard,
     roles: ["admin"],
   },
+
+  // Operator
   {
-    title: "Analytics",
-    href: "/dashboard/admin/analytics",
-    icon: ChartNoAxesCombined,
-    roles: ["admin"],
-  },
-  {
-    title: "Products",
-    href: "/dashboard/operator/products",
-    icon: Store,
+    title: "Add a Batch",
+    href: "/operator/add-batch",
+    icon: PlusCircle,
     roles: ["operator"],
   },
   {
-    title: "Orders",
-    href: "/dashboard/operator/orders",
-    icon: ClipboardList,
+    title: "My Batches",
+    href: "/operator/my-batches",
+    icon: Package,
     roles: ["operator"],
   },
+
+  // User
   {
     title: "My Orders",
-    href: "/dashboard/user/orders",
+    href: "/user/orders",
     icon: ShoppingCart,
     roles: ["user"],
   },
   {
-    title: "Profile",
-    href: "/dashboard/user/profile",
-    icon: UserRound,
+    title: "Payment History",
+    href: "/user/payments",
+    icon: ClipboardList,
     roles: ["user"],
   },
+
+  // Shared
   {
-    title: "Settings",
-    href: "/dashboard/settings",
-    icon: Settings,
+    title: "Profile",
+    href: "/profile",
+    icon: UserRound,
     roles: ["admin", "operator", "user"],
   },
 ]
@@ -176,9 +186,16 @@ export const DASHBOARD_MENU: DashboardMenuItem[] = [
 export function getDashboardMenu(role: Role) {
   return DASHBOARD_MENU.filter((item) =>
     item.roles.includes(role)
-  )
+  ).map((item) => ({
+    ...item,
+    href:
+      item.href === "/overview"
+        ? `/dashboard/${role}`
+        : item.href === "/profile"
+          ? "/dashboard/profile"
+          : `/dashboard${item.href}`,
+  }))
 }
-
 
 /** Public API paths (all requests go through lib/api.ts). */
 export const API_PATHS = {
