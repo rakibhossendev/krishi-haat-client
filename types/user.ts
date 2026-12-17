@@ -7,8 +7,11 @@ export interface UserSummary {
   name: string
   email: string
   role: string
+  image?: string | null
   phone?: string | null
   district?: string | null
+  address?: string | null
+  farmName?: string | null
   isVerified: boolean
   emailVerified: boolean
   createdAt: string

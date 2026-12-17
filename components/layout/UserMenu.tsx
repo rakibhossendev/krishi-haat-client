@@ -20,6 +20,7 @@ type MenuUser = {
   name: string
   email: string
   role?: string
+  image?: string | null
 }
 
 /** First letters of up to two name parts, uppercased (e.g. "Rakib Hossen" → "RH"). */
@@ -45,9 +46,19 @@ export function UserMenu({ user }: { user: MenuUser }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Open account menu"
-        className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-primary/40"
+        className="flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary text-xs font-semibold text-primary-foreground transition-colors outline-none hover:bg-primary/90 focus-visible:ring-3 focus-visible:ring-primary/40"
       >
-        {userInitials(user.name)}
+        {user.image ? (
+          // Profile image is hosted on ImageBB or OAuth provider
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={user.image}
+            alt={user.name}
+            className="size-full object-cover"
+          />
+        ) : (
+          userInitials(user.name)
+        )}
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" className="min-w-56">

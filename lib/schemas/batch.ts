@@ -1,14 +1,8 @@
 import { z } from "zod"
 
-const ALLOWED_IMAGE_TYPES = new Set<string>([
-  "image/jpeg",
-  "image/jpg",
-  "image/png",
-  "image/webp",
-  "image/gif",
-])
+import { MAX_UPLOAD_IMAGE_BYTES, validateImageUpload } from "./image"
 
-export const MAX_BATCH_IMAGE_BYTES = 5 * 1024 * 1024
+export const MAX_BATCH_IMAGE_BYTES = MAX_UPLOAD_IMAGE_BYTES
 
 export const createBatchSchema = z
   .object({
@@ -58,17 +52,5 @@ export type CreateBatchValues = z.infer<typeof createBatchSchema>
 
 /** Client-side UX check matching the server's image validation rules. */
 export function validateBatchImageFile(file: File | null): string | null {
-  if (!file) {
-    return "Batch image is required"
-  }
-  if (!ALLOWED_IMAGE_TYPES.has(file.type.toLowerCase())) {
-    return "Invalid image type. Use JPEG, PNG, WebP, or GIF"
-  }
-  if (file.size <= 0) {
-    return "Image file cannot be empty"
-  }
-  if (file.size > MAX_BATCH_IMAGE_BYTES) {
-    return "Image size must not exceed 5 MB"
-  }
-  return null
+  return validateImageUpload(file, "Batch image")
 }

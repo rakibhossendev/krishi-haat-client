@@ -22,6 +22,35 @@ export interface Batch {
   operatorEmail: string
   farmName: string
   createdAt: string
+  updatedAt?: string
+}
+
+export interface OperatorBatchSummary extends Batch {
+  soldKg: number
+  confirmedOrdersCount: number
+  canDelete: boolean
+}
+
+export type OrderStatus =
+  "pending" | "confirmed" | "dispatched" | "delivered" | "failed" | "cancelled"
+
+export type PaymentStatus = "unpaid" | "paid" | "refund_pending"
+
+export interface BatchOrderItem {
+  _id: string
+  batchId: string
+  buyerName: string
+  quantityKg: number
+  totalAmount: number
+  status: OrderStatus
+  paymentStatus: PaymentStatus
+  createdAt: string
+}
+
+export interface BatchStatusUpdateResult {
+  batch: Batch
+  updatedOrdersCount: number
+  refundPendingOrdersCount: number
 }
 
 export interface BatchListResponse {

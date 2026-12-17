@@ -15,11 +15,13 @@ type DashboardShellProps = {
   children: ReactNode
 }
 
+const SHARED_DASHBOARD_ROUTES = new Set(["profile"])
+
 /**
  * Shared shell for every route under /dashboard/* — session guard, sidebar and
  * header. The role comes from the session; the first URL segment after
- * /dashboard/ (e.g. "admin" in /dashboard/admin/users) must match it,
- * otherwise the visitor is sent to their own dashboard.
+ * /dashboard/ (e.g. "admin" in /dashboard/admin/users) must match it unless it
+ * is a shared route like `/dashboard/profile`.
  */
 export function DashboardShell({ children }: DashboardShellProps) {
   const router = useRouter()
@@ -28,7 +30,9 @@ export function DashboardShell({ children }: DashboardShellProps) {
 
   const userId = data?.user?.id
   const userRole = resolveRole(data?.user?.role)
-  const routeRole = pathname.split("/")[2]
+  const routeSegment = pathname.split("/")[2] ?? ""
+  const isAllowedRoute =
+    SHARED_DASHBOARD_ROUTES.has(routeSegment) || routeSegment === userRole
 
   useEffect(() => {
     if (isPending) return
@@ -38,12 +42,12 @@ export function DashboardShell({ children }: DashboardShellProps) {
       return
     }
 
-    if (routeRole !== userRole) {
+    if (!isAllowedRoute) {
       router.replace(`/dashboard/${userRole}`)
     }
-  }, [isPending, userId, userRole, routeRole, pathname, router])
+  }, [isPending, userId, userRole, isAllowedRoute, pathname, router])
 
-  if (isPending || !userId || routeRole !== userRole) {
+  if (isPending || !userId || !isAllowedRoute) {
     return (
       <div
         role="status"

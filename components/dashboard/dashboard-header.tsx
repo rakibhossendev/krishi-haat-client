@@ -74,8 +74,18 @@ export function DashboardHeader({ role }: DashboardHeaderProps) {
 
         <DropdownMenu>
           <DropdownMenuTrigger className="flex h-10 items-center gap-2 rounded-md px-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
-              {initials}
+            <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+              {user?.image ? (
+                // Profile image is hosted on ImageBB or OAuth provider
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={user.image}
+                  alt={user.name ?? "User"}
+                  className="size-full object-cover"
+                />
+              ) : (
+                initials
+              )}
             </div>
 
             <div className="hidden text-left sm:block">
