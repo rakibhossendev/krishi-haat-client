@@ -16,12 +16,17 @@ function getEnvValue(envName: string): string {
   return value
 }
 
+function getOptionalEnvValue(envName: string): string | undefined {
+  const value = process.env[envName]?.trim()
+  return value ? value : undefined
+}
+
 export const env = {
   BETTER_AUTH_URL: getEnvValue("BETTER_AUTH_URL"),
   BETTER_AUTH_SECRET: getEnvValue("BETTER_AUTH_SECRET"),
   MONGODB_BASE_URL: getEnvValue("MONGODB_BASE_URL"),
-  IMAGEBB_API_KEY: getEnvValue("IMAGEBB_API_KEY"),
+  IMAGEBB_API_KEY: getOptionalEnvValue("IMAGEBB_API_KEY"),
   /** Optional — Google sign-in stays disabled until both values exist. */
-  GOOGLE_CLIENT_ID: getEnvValue("GOOGLE_CLIENT_ID"),
-  GOOGLE_CLIENT_SECRET: getEnvValue("GOOGLE_CLIENT_SECRET"),
+  GOOGLE_CLIENT_ID: getOptionalEnvValue("GOOGLE_CLIENT_ID"),
+  GOOGLE_CLIENT_SECRET: getOptionalEnvValue("GOOGLE_CLIENT_SECRET"),
 }

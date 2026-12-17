@@ -12,4 +12,5 @@ export interface UserSummary {
   isVerified: boolean
   emailVerified: boolean
   createdAt: string
+  updatedAt?: string
 }

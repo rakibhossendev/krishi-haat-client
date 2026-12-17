@@ -8,10 +8,12 @@ import { toast } from "sonner"
 import { useDebounce } from "@/hooks/use-debounce"
 import { api } from "@/lib/api/api-client"
 import { ApiError } from "@/lib/api/api-error"
+import { authClient } from "@/lib/auth-client"
 import { API_PATHS } from "@/lib/constants"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Skeleton } from "@/components/ui/skeleton"
+import { ConfirmModal } from "@/components/ui-mod/ConfirmModal"
 import { EmptyState } from "@/components/ui-mod/EmptyState"
 import type { PaginationMeta } from "@/types/api"
 import type { UserSummary } from "@/types/user"
@@ -52,6 +54,8 @@ function UsersTableSkeleton() {
  */
 export function UsersManager() {
   const router = useRouter()
+  const { data: session } = authClient.useSession()
+  const currentUserEmail = session?.user?.email
 
   const [search, setSearch] = useState("")
   const debouncedSearch = useDebounce(search, SEARCH_DEBOUNCE_MS)
@@ -63,6 +67,14 @@ export function UsersManager() {
   const [pagination, setPagination] = useState<PaginationMeta | null>(null)
   const [status, setStatus] = useState<LoadStatus>("loading")
   const [error, setError] = useState<ApiError | null>(null)
+  const [updatingUserIds, setUpdatingUserIds] = useState<Set<string>>(
+    () => new Set()
+  )
+  const [deletingUserIds, setDeletingUserIds] = useState<Set<string>>(
+    () => new Set()
+  )
+  const [userPendingDelete, setUserPendingDelete] =
+    useState<UserSummary | null>(null)
 
   const requestIdRef = useRef(0)
 
@@ -154,6 +166,102 @@ export function UsersManager() {
     setPage(1)
     setStatus("loading")
     setRefreshKey((key) => key + 1)
+  }
+
+  const handleVerificationChange = async (
+    userId: string,
+    isVerified: boolean
+  ) => {
+    if (updatingUserIds.has(userId)) return
+
+    setUpdatingUserIds((prev) => new Set(prev).add(userId))
+
+    try {
+      const updatedUser = await api.patch<UserSummary>(
+        `${API_PATHS.users}/${userId}/verification`,
+        { isVerified }
+      )
+
+      setUsers((prev) =>
+        prev.map((user) => (user._id === userId ? updatedUser : user))
+      )
+      toast.success(
+        updatedUser.isVerified
+          ? `${updatedUser.name} verified`
+          : `${updatedUser.name} unverified`
+      )
+    } catch (cause: unknown) {
+      if (cause instanceof ApiError && cause.status === 401) {
+        router.replace(
+          `/login?redirect=${encodeURIComponent("/dashboard/admin/users")}`
+        )
+        return
+      }
+
+      const message =
+        cause instanceof ApiError
+          ? cause.message
+          : "Could not update verification status."
+      toast.error(message)
+    } finally {
+      setUpdatingUserIds((prev) => {
+        const next = new Set(prev)
+        next.delete(userId)
+        return next
+      })
+    }
+  }
+
+  const handleDeleteConfirm = async () => {
+    if (!userPendingDelete) return
+
+    const target = userPendingDelete
+    if (deletingUserIds.has(target._id)) return
+
+    setDeletingUserIds((prev) => new Set(prev).add(target._id))
+
+    try {
+      await api.delete<UserSummary>(`${API_PATHS.users}/${target._id}`)
+      setUserPendingDelete(null)
+      toast.success(`${target.name} deleted`)
+
+      if (users.length === 1 && page > 1) {
+        setPage((prev) => Math.max(1, prev - 1))
+        setStatus("loading")
+      } else {
+        setUsers((prev) => prev.filter((user) => user._id !== target._id))
+        setPagination((prev) => {
+          if (!prev) return null
+          const nextTotal = Math.max(0, prev.total - 1)
+          return {
+            ...prev,
+            total: nextTotal,
+            totalPages: Math.max(1, Math.ceil(nextTotal / prev.limit)),
+          }
+        })
+        if (pagination && page < pagination.totalPages) {
+          setRefreshKey((key) => key + 1)
+        }
+      }
+    } catch (cause: unknown) {
+      if (cause instanceof ApiError && cause.status === 401) {
+        setUserPendingDelete(null)
+        router.replace(
+          `/login?redirect=${encodeURIComponent("/dashboard/admin/users")}`
+        )
+        return
+      }
+
+      const message =
+        cause instanceof ApiError ? cause.message : "Could not delete user."
+      toast.error(message)
+    } finally {
+      setDeletingUserIds((prev) => {
+        const next = new Set(prev)
+        next.delete(target._id)
+        return next
+      })
+    }
   }
 
   return (
@@ -252,7 +360,14 @@ export function UsersManager() {
         />
       ) : (
         <div className="overflow-hidden rounded-2xl border border-border bg-card">
-          <UsersTable users={users} />
+          <UsersTable
+            users={users}
+            currentUserEmail={currentUserEmail}
+            updatingUserIds={updatingUserIds}
+            deletingUserIds={deletingUserIds}
+            onVerificationChange={handleVerificationChange}
+            onDeleteRequest={setUserPendingDelete}
+          />
         </div>
       )}
 
@@ -264,6 +379,31 @@ export function UsersManager() {
           onPageChange={handlePageChange}
         />
       ) : null}
+
+      <ConfirmModal
+        open={Boolean(userPendingDelete)}
+        onOpenChange={(open) => {
+          if (!open) setUserPendingDelete(null)
+        }}
+        title="Delete user account"
+        description={
+          userPendingDelete ? (
+            <>
+              Are you sure you want to permanently delete{" "}
+              <span className="font-medium text-foreground">
+                {userPendingDelete.name}
+              </span>{" "}
+              ({userPendingDelete.email}, role: {userPendingDelete.role})? This
+              action cannot be undone.
+            </>
+          ) : null
+        }
+        confirmLabel="Delete user"
+        isLoading={
+          userPendingDelete ? deletingUserIds.has(userPendingDelete._id) : false
+        }
+        onConfirm={handleDeleteConfirm}
+      />
     </div>
   )
 }
