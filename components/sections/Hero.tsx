@@ -5,7 +5,6 @@ import { motion } from "motion/react"
 import { ArrowRight, BadgeCheck, Leaf, Truck } from "lucide-react"
 
 import { HeroIllustration } from "@/components/sections/HeroIllustration"
-import { Button } from "@/components/ui/button"
 
 const TRUST_POINTS = [
   {
