@@ -10,4 +10,9 @@ export interface Crop {
   description: string
   isActive: boolean
   createdAt: string
+  updatedAt?: string
+}
+
+export interface AdminCropSummary extends Crop {
+  batchesCount: number
 }
