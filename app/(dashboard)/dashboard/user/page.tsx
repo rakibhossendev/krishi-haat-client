@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 }
 
 export default function UserDashboardPage() {
-  return <DashboardOverview />
+  return <DashboardOverview role="user" />
 }

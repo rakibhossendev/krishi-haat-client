@@ -197,5 +197,6 @@ export function getDashboardMenu(role: Role) {
 export const API_PATHS = {
   batches: "/api/batches",
   crops: "/api/crops",
+  dashboard: "/api/dashboard",
   users: "/api/users",
 } as const

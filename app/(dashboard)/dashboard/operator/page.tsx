@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 }
 
 export default function OperatorDashboardPage() {
-  return <DashboardOverview />
+  return <DashboardOverview role="operator" />
 }
