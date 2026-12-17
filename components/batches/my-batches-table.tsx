@@ -57,7 +57,7 @@ export function MyBatchesTable({
   onStatusChange,
 }: MyBatchesTableProps) {
   return (
-    <Table className="min-w-[920px]">
+    <Table className="min-w-[1060px]">
       <TableHeader>
         <TableRow>
           <TableHead>Image</TableHead>
@@ -67,7 +67,9 @@ export function MyBatchesTable({
           <TableHead>Sold / Total</TableHead>
           <TableHead>Price / kg</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead className="text-right whitespace-nowrap">
+            Actions
+          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -123,8 +125,8 @@ export function MyBatchesTable({
               <TableCell>
                 <StatusBadge status={batch.status} />
               </TableCell>
-              <TableCell className="text-right">
-                <div className="flex flex-wrap items-center justify-end gap-1.5">
+              <TableCell className="text-right whitespace-nowrap">
+                <div className="inline-flex flex-nowrap items-center justify-end gap-1.5">
                   {batch.status === "open" ? (
                     <>
                       <Button
