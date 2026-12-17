@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
 
-import { RoleDashboard } from "@/components/dashboard/role-dashboard"
+import { DashboardOverview } from "@/components/dashboard/dashboard-overview"
 
 export const metadata: Metadata = {
   title: "Buyer Dashboard",
 }
 
 export default function UserDashboardPage() {
-  return <RoleDashboard role="user" />
+  return <DashboardOverview />
 }
