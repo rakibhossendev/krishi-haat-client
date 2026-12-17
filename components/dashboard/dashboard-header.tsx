@@ -1,15 +1,13 @@
-
 "use client"
 
 import { Bell, ChevronDown, LogOut, UserRound } from "lucide-react"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
@@ -25,26 +23,25 @@ type DashboardHeaderProps = {
 
 export function DashboardHeader({ role }: DashboardHeaderProps) {
   const pathname = usePathname()
+  const router = useRouter()
   const { data } = authClient.useSession()
   const signOut = useSignOut()
 
   const user = data?.user
 
-  const pageName =
-    pathname.split("/").filter(Boolean).at(-1) ?? "dashboard"
+  const pageName = pathname.split("/").filter(Boolean).at(-1) ?? "dashboard"
 
   const title = pageName
     .replace(/-/g, " ")
     .replace(/\b\w/g, (char) => char.toUpperCase())
 
-  const initials = user?.name
-    ?.split(" ")
-    .map((part) => part[ 0 ])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase() ?? "U"
-
-
+  const initials =
+    user?.name
+      ?.split(" ")
+      .map((part) => part[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() ?? "U"
 
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b bg-background/95 px-4 backdrop-blur sm:px-6 lg:px-8">
@@ -55,7 +52,7 @@ export function DashboardHeader({ role }: DashboardHeaderProps) {
         </h1>
 
         <p className="hidden text-xs text-muted-foreground sm:block">
-          {ROLE_LABELS[ role ]} Workspace
+          {ROLE_LABELS[role]} Workspace
         </p>
       </div>
 
@@ -70,15 +67,13 @@ export function DashboardHeader({ role }: DashboardHeaderProps) {
         >
           <Bell className="size-5" />
 
-          <span className="absolute right-2 top-2 size-2 rounded-full bg-primary ring-2 ring-background" />
+          <span className="absolute top-2 right-2 size-2 rounded-full bg-primary ring-2 ring-background" />
         </Button>
 
         <div className="mx-1 h-8 w-px bg-border" />
 
         <DropdownMenu>
-          <DropdownMenuTrigger
-            className="flex h-10 items-center gap-2 rounded-md px-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
+          <DropdownMenuTrigger className="flex h-10 items-center gap-2 rounded-md px-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
             <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
               {initials}
             </div>
@@ -89,7 +84,7 @@ export function DashboardHeader({ role }: DashboardHeaderProps) {
               </p>
 
               <p className="text-xs text-muted-foreground">
-                {ROLE_LABELS[ role ]}
+                {ROLE_LABELS[role]}
               </p>
             </div>
 
@@ -113,7 +108,7 @@ export function DashboardHeader({ role }: DashboardHeaderProps) {
             {/* Profile */}
             <DropdownMenuItem
               onSelect={() => {
-                window.location.href = "/dashboard/profile"
+                router.push("/dashboard/profile")
               }}
             >
               <UserRound className="mr-2 size-4" />

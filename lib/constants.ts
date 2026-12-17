@@ -7,7 +7,6 @@ import {
   Package,
   ShoppingCart,
   CreditCard,
-  ChartNoAxesCombined,
   PlusCircle,
   ClipboardList,
   Sprout,
@@ -99,10 +98,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   admin: "Admin",
 }
 
-
 // Dashboard all menu in here
-
-
 
 export type DashboardMenuItem = {
   title: string
@@ -184,17 +180,17 @@ export const DASHBOARD_MENU: DashboardMenuItem[] = [
 ]
 
 export function getDashboardMenu(role: Role) {
-  return DASHBOARD_MENU.filter((item) =>
-    item.roles.includes(role)
-  ).map((item) => ({
-    ...item,
-    href:
-      item.href === "/overview"
-        ? `/dashboard/${role}`
-        : item.href === "/profile"
-          ? "/dashboard/profile"
-          : `/dashboard${item.href}`,
-  }))
+  return DASHBOARD_MENU.filter((item) => item.roles.includes(role)).map(
+    (item) => ({
+      ...item,
+      href:
+        item.href === "/overview"
+          ? `/dashboard/${role}`
+          : item.href === "/profile"
+            ? "/dashboard/profile"
+            : `/dashboard${item.href}`,
+    })
+  )
 }
 
 /** Public API paths (all requests go through lib/api.ts). */

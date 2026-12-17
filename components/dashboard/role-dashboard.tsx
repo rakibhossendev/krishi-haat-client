@@ -1,19 +1,15 @@
-
 "use client"
 
 import { useEffect } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { Loader2 } from "lucide-react"
 
-import { useSignOut } from "@/hooks/use-sign-out"
 import { authClient } from "@/lib/auth-client"
-import { ROLE_LABELS } from "@/lib/constants"
 import type { Role } from "@/types/auth"
 
 import { DashboardOverview } from "./dashboard-overview"
 import { DashboardSidebar } from "./side-bar"
 import { DashboardHeader } from "./dashboard-header"
-
 
 type RoleDashboardProps = {
   role: Role
@@ -56,7 +52,7 @@ export function RoleDashboard({ role }: RoleDashboardProps) {
 
       <main className="min-w-0 flex-1">
         <DashboardHeader role={role} />
-        
+
         <div className="p-4 sm:p-6 lg:p-8">
           <DashboardOverview />
         </div>
