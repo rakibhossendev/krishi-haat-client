@@ -22,6 +22,6 @@ export const env = {
   MONGODB_BASE_URL: getEnvValue("MONGODB_BASE_URL"),
   IMAGEBB_API_KEY: getEnvValue("IMAGEBB_API_KEY"),
   /** Optional — Google sign-in stays disabled until both values exist. */
-  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID ?? "",
-  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET ?? "",
+  GOOGLE_CLIENT_ID: getEnvValue("GOOGLE_CLIENT_ID"),
+  GOOGLE_CLIENT_SECRET: getEnvValue("GOOGLE_CLIENT_SECRET"),
 }
