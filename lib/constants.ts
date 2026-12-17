@@ -198,5 +198,6 @@ export const API_PATHS = {
   batches: "/api/batches",
   crops: "/api/crops",
   dashboard: "/api/dashboard",
+  payments: "/api/payments",
   users: "/api/users",
 } as const

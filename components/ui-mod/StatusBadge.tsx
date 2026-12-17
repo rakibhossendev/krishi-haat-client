@@ -30,6 +30,11 @@ const STATUS_CONFIG: Record<string, { label: string; className: string }> = {
     className:
       "bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400",
   },
+  valid: {
+    label: "Valid",
+    className:
+      "bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400",
+  },
   dispatched: {
     label: "Dispatched",
     className:
