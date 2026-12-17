@@ -6,6 +6,7 @@ import { LayoutDashboard, LogOut } from "lucide-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -48,26 +49,34 @@ export function UserMenu({ user }: { user: MenuUser }) {
       >
         {userInitials(user.name)}
       </DropdownMenuTrigger>
+
       <DropdownMenuContent align="end" className="min-w-56">
-        <DropdownMenuLabel className="px-2.5 py-2">
-          <p className="truncate text-sm font-semibold">{user.name}</p>
-          <p className="truncate text-xs text-muted-foreground">{user.email}</p>
-          <span className="mt-1.5 inline-flex rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground">
-            {ROLE_LABELS[role]}
-          </span>
-        </DropdownMenuLabel>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="px-2.5 py-2">
+            <p className="truncate text-sm font-semibold">{user.name}</p>
+            <p className="truncate text-xs text-muted-foreground">
+              {user.email}
+            </p>
+            <span className="mt-1.5 inline-flex rounded-full bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground">
+              {ROLE_LABELS[ role ]}
+            </span>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
+
         <DropdownMenuSeparator />
+
         <DropdownMenuItem
           render={
             <Link
               href={`/dashboard/${role}`}
-              aria-label={`Open ${ROLE_LABELS[role]} dashboard`}
+              aria-label={`Open ${ROLE_LABELS[ role ]} dashboard`}
             />
           }
         >
           <LayoutDashboard aria-hidden className="size-4" />
           Dashboard
         </DropdownMenuItem>
+
         <DropdownMenuItem
           onClick={() => {
             void signOut()
