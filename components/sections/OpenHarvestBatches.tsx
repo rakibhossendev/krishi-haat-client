@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { EmptyState } from "@/components/ui-mod/EmptyState"
 import { SectionHeading } from "@/components/ui-mod/SectionHeading"
-import { apiFetch } from "@/lib/api"
+import { api } from "@/lib/api/api-client"
 import { API_PATHS } from "@/lib/constants"
 import type { Batch, BatchListResponse } from "@/types/batch"
 
@@ -38,7 +38,7 @@ export function OpenHarvestBatches() {
   const [batches, setBatches] = useState<Batch[]>([])
 
   const loadBatches = useCallback(async (): Promise<Batch[]> => {
-    const data = await apiFetch<BatchListResponse>(
+    const data = await api.get<BatchListResponse>(
       `${API_PATHS.batches}?limit=6&sort=harvest-soonest`
     )
     return data.batches

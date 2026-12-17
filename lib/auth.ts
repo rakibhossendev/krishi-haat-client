@@ -2,6 +2,7 @@ import "server-only"
 
 import { betterAuth } from "better-auth"
 import { APIError, createAuthMiddleware } from "better-auth/api"
+import { jwt } from "better-auth/plugins"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 
 import { client, db } from "./config/db.config"
@@ -107,5 +108,14 @@ export const auth = betterAuth({
         ],
       },
     },
+    // Official BetterAuth JWT plugin: signs EdDSA tokens with the JWKS keys
+    // the backend verifies against. The payload is reduced to the single
+    // claim verifyToken needs — email only, never the role (AGENTS S2
+    // re-reads the role from the database on every request).
+    jwt({
+      jwt: {
+        definePayload: (session) => ({ email: session.user.email }),
+      },
+    }),
   ],
 })

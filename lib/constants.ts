@@ -193,8 +193,9 @@ export function getDashboardMenu(role: Role) {
   )
 }
 
-/** Public API paths (all requests go through lib/api.ts). */
+/** Public API paths (all requests go through lib/api/api-client.ts). */
 export const API_PATHS = {
   batches: "/api/batches",
   crops: "/api/crops",
+  users: "/api/users",
 } as const
