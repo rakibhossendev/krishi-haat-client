@@ -2,25 +2,10 @@ import "server-only"
 
 import { betterAuth } from "better-auth"
 import { APIError, createAuthMiddleware } from "better-auth/api"
-import { MongoClient } from "mongodb"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 
+import { client, db } from "./config/db.config"
 import { env } from "./config/env-config"
-
-/** Application database name — the Atlas URI may omit it. */
-const DATABASE_NAME = "krishihaat"
-
-// Reuse one client across dev hot reloads so module re-evaluation does not
-// open a new connection every time.
-const globalWithMongo = globalThis as typeof globalThis & {
-  mongoClient?: MongoClient
-}
-const client =
-  globalWithMongo.mongoClient ?? new MongoClient(env.MONGODB_BASE_URL)
-if (process.env.NODE_ENV !== "production") {
-  globalWithMongo.mongoClient = client
-}
-const db = client.db(DATABASE_NAME)
 
 export const auth = betterAuth({
   appName: "KrishiHaat",
