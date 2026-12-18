@@ -10,6 +10,7 @@ import {
   ImagePlus,
   Loader2,
   RefreshCw,
+  Sparkles,
   Sprout,
   X,
 } from "lucide-react"
@@ -88,6 +89,9 @@ export function BatchForm() {
   const [imageError, setImageError] = useState<string | null>(null)
   const [fileInputKey, setFileInputKey] = useState(0)
 
+  const [aiLanguage, setAiLanguage] = useState<"en" | "bn">("en")
+  const [isGeneratingAi, setIsGeneratingAi] = useState(false)
+
   const isVerified = Boolean(session?.user?.isVerified)
   const operatorName = session?.user?.name ?? ""
   const operatorEmail = session?.user?.email ?? ""
@@ -97,6 +101,8 @@ export function BatchForm() {
     register,
     control,
     handleSubmit,
+    getValues,
+    setValue,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<CreateBatchValues>({
@@ -179,6 +185,56 @@ export function BatchForm() {
     setImageFile(file)
     setImagePreviewUrl(URL.createObjectURL(file))
     setImageError(null)
+  }
+
+  async function handleGenerateDescription() {
+    if (!isVerified || isGeneratingAi || isSubmitting) return
+
+    const values = getValues()
+    if (!values.cropId) {
+      toast.error("Please select a crop first before generating a description.")
+      return
+    }
+
+    setIsGeneratingAi(true)
+    try {
+      const data = await api.post<{ description: string }>(
+        `${API_PATHS.ai}/batch-description`,
+        {
+          cropId: values.cropId,
+          title: values.title || undefined,
+          district: values.district || undefined,
+          harvestDate: values.harvestDate || undefined,
+          totalKg:
+            typeof values.totalKg === "number" &&
+            Number.isFinite(values.totalKg)
+              ? values.totalKg
+              : undefined,
+          pricePerKg:
+            typeof values.pricePerKg === "number" &&
+            Number.isFinite(values.pricePerKg)
+              ? values.pricePerKg
+              : undefined,
+          language: aiLanguage,
+        }
+      )
+
+      setValue("description", data.description, {
+        shouldValidate: true,
+        shouldDirty: true,
+      })
+      toast.success(
+        "AI description generated. Review and edit it before publishing."
+      )
+    } catch (error) {
+      const message =
+        error instanceof ApiError
+          ? error.message
+          : "Could not generate description. You can still write it manually."
+      toast.error(message)
+    } finally {
+      setIsGeneratingAi(false)
+    }
   }
 
   const onSubmit = async (values: CreateBatchValues) => {
@@ -438,21 +494,60 @@ export function BatchForm() {
           </FormField>
         </div>
 
-        <FormField
-          label="Description"
-          htmlFor="description"
-          error={errors.description?.message}
-        >
-          <textarea
-            id="description"
-            rows={4}
-            disabled={isFormDisabled}
-            placeholder="Describe harvest quality, orchard location, sorting, and packaging details…"
-            aria-invalid={Boolean(errors.description)}
-            className={inputClasses}
-            {...register("description")}
-          />
-        </FormField>
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs text-muted-foreground">
+              Need help writing? Generate a draft with Gemini AI and edit before
+              saving.
+            </span>
+            <div className="flex items-center gap-2">
+              <select
+                aria-label="AI description language"
+                value={aiLanguage}
+                onChange={(e) =>
+                  setAiLanguage(e.target.value === "bn" ? "bn" : "en")
+                }
+                disabled={isFormDisabled || isGeneratingAi}
+                className="h-8 rounded-md border border-input bg-background px-2 text-xs text-foreground"
+              >
+                <option value="en">English</option>
+                <option value="bn">বাংলা (Bengali)</option>
+              </select>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void handleGenerateDescription()}
+                disabled={isFormDisabled || isGeneratingAi}
+                className="h-8 gap-1.5 text-xs"
+              >
+                {isGeneratingAi ? (
+                  <Loader2 className="size-3.5 animate-spin" />
+                ) : (
+                  <Sparkles className="size-3.5 text-primary" />
+                )}
+                <span>
+                  {isGeneratingAi ? "Generating…" : "Generate with AI"}
+                </span>
+              </Button>
+            </div>
+          </div>
+          <FormField
+            label="Description"
+            htmlFor="description"
+            error={errors.description?.message}
+          >
+            <textarea
+              id="description"
+              rows={4}
+              disabled={isFormDisabled}
+              placeholder="Describe harvest quality, orchard location, sorting, and packaging details…"
+              aria-invalid={Boolean(errors.description)}
+              className={inputClasses}
+              {...register("description")}
+            />
+          </FormField>
+        </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <FormField
