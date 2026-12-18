@@ -1,6 +1,13 @@
 "use client"
 
-import { Bell, ChevronDown, Loader2, LogOut, UserRound } from "lucide-react"
+import {
+  Bell,
+  ChevronDown,
+  Loader2,
+  LogOut,
+  Menu,
+  UserRound,
+} from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
@@ -19,9 +26,13 @@ import type { Role } from "@/types/auth"
 
 type DashboardHeaderProps = {
   role: Role
+  onOpenMobileMenu?: () => void
 }
 
-export function DashboardHeader({ role }: DashboardHeaderProps) {
+export function DashboardHeader({
+  role,
+  onOpenMobileMenu,
+}: DashboardHeaderProps) {
   const pathname = usePathname()
   const router = useRouter()
   const { data } = authClient.useSession()
@@ -46,14 +57,29 @@ export function DashboardHeader({ role }: DashboardHeaderProps) {
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b bg-background/95 px-4 backdrop-blur sm:px-6 lg:px-8">
       {/* Page Information */}
-      <div className="min-w-0">
-        <h1 className="text-sm font-semibold sm:text-base">
-          {title === "Dashboard" ? "Overview" : title}
-        </h1>
+      <div className="flex min-w-0 items-center gap-3">
+        {onOpenMobileMenu ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={onOpenMobileMenu}
+            aria-label="Open navigation menu"
+            className="lg:hidden"
+          >
+            <Menu className="size-5" />
+          </Button>
+        ) : null}
 
-        <p className="hidden text-xs text-muted-foreground sm:block">
-          {ROLE_LABELS[role]} Workspace
-        </p>
+        <div className="min-w-0">
+          <h1 className="truncate text-sm font-semibold sm:text-base">
+            {title === "Dashboard" ? "Overview" : title}
+          </h1>
+
+          <p className="hidden text-xs text-muted-foreground sm:block">
+            {ROLE_LABELS[role]} Workspace
+          </p>
+        </div>
       </div>
 
       {/* Header Actions */}

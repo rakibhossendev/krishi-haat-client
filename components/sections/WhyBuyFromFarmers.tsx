@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "motion/react"
 import { BadgeCheck, HandCoins, ShieldCheck, Sprout } from "lucide-react"
 
 import { SectionHeading } from "@/components/ui-mod/SectionHeading"
@@ -45,13 +42,9 @@ export function WhyBuyFromFarmers() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {REASONS.map((reason, index) => (
-            <motion.div
+            <div
               key={reason.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
-              className="flex items-start gap-4 rounded-2xl border border-border bg-card p-6 shadow-card"
+              className="flex items-start gap-4 rounded-2xl border border-border bg-card p-6 shadow-card transition-colors hover:border-primary/35"
             >
               <span
                 className={cn(
@@ -69,7 +62,7 @@ export function WhyBuyFromFarmers() {
                   {reason.description}
                 </p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

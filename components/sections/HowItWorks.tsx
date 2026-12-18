@@ -1,6 +1,3 @@
-"use client"
-
-import { motion } from "motion/react"
 import { CreditCard, Scale, Search, Truck } from "lucide-react"
 
 import { SectionHeading } from "@/components/ui-mod/SectionHeading"
@@ -42,13 +39,9 @@ export function HowItWorks() {
 
         <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, index) => (
-            <motion.li
+            <li
               key={step.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
-              className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-card"
+              className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-card transition-colors hover:border-primary/35"
             >
               <div className="flex items-center justify-between">
                 <span className="flex size-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground">
@@ -62,7 +55,7 @@ export function HowItWorks() {
               <p className="mt-2 text-sm text-muted-foreground">
                 {step.description}
               </p>
-            </motion.li>
+            </li>
           ))}
         </ol>
       </div>

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import type { ReactNode } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { Loader2 } from "lucide-react"
@@ -28,6 +28,7 @@ export function DashboardShell({ children }: DashboardShellProps) {
   const router = useRouter()
   const pathname = usePathname()
   const { data, isPending } = authClient.useSession()
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const userId = data?.user?.id
   const userRole = resolveRole(data?.user?.role)
@@ -61,10 +62,17 @@ export function DashboardShell({ children }: DashboardShellProps) {
 
   return (
     <div className="flex min-h-screen bg-background">
-      <DashboardSidebar role={userRole} />
+      <DashboardSidebar
+        role={userRole}
+        mobileOpen={mobileMenuOpen}
+        onMobileClose={() => setMobileMenuOpen(false)}
+      />
 
       <main className="min-w-0 flex-1">
-        <DashboardHeader role={userRole} />
+        <DashboardHeader
+          role={userRole}
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+        />
 
         <div className="p-4 sm:p-6 lg:p-8">{children}</div>
       </main>
