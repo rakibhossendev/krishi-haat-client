@@ -27,7 +27,7 @@ const STAKEHOLDERS = [
     icon: Users,
     role: "City Buyers",
     description:
-      "Browse upcoming seasonal harvests by crop and district, pre-order the exact kilograms you need, pay securely via SSLCommerz, and track every order from farm to doorstep.",
+      "Browse upcoming seasonal harvests by crop and district, pre-order the exact kilograms you need, pay securely via Stripe, and track every order from farm to doorstep.",
   },
   {
     icon: Sprout,

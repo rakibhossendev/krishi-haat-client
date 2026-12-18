@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | KrishiHaat",
   },
   description:
-    "Pre-order the upcoming harvest straight from verified farmer groups in Bangladesh. Fresh mango, lychee, rice, honey and river fish at a fair price, paid securely with SSLCommerz.",
+    "Pre-order the upcoming harvest straight from verified farmer groups in Bangladesh. Fresh mango, lychee, rice, honey and river fish at a fair price, paid securely with Stripe.",
   keywords: [
     "harvest pre-order",
     "farm to home",

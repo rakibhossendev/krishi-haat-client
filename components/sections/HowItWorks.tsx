@@ -20,7 +20,7 @@ const STEPS = [
   {
     icon: CreditCard,
     title: "Pay Securely",
-    description: "Checkout with SSLCommerz — cards, bKash and more.",
+    description: "Checkout securely with Stripe Checkout.",
   },
   {
     icon: Truck,

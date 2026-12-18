@@ -27,5 +27,7 @@ export interface Order {
 
 export interface PreOrderResponse {
   order: Order
+  checkoutUrl?: string
+  sessionId?: string
   gatewayUrl: string
 }

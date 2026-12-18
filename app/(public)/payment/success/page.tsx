@@ -26,27 +26,43 @@ function PaymentSuccessContent() {
   useEffect(() => {
     if (!ref) return
     const controller = new AbortController()
+    let retryTimer: ReturnType<typeof setTimeout> | undefined
+    let attempts = 0
+    const maxAttempts = 5
 
-    api
-      .get<Order>(`${API_PATHS.orders}/my/${encodeURIComponent(ref)}`, {
-        signal: controller.signal,
-      })
-      .then((data) => {
-        setOrder(data)
-        setError(null)
-        setLoading(false)
-      })
-      .catch((cause: unknown) => {
-        if (controller.signal.aborted) return
-        setError(
-          cause instanceof ApiError
-            ? cause.message
-            : "Could not verify order status from the server."
-        )
-        setLoading(false)
-      })
+    const fetchOrderStatus = () => {
+      attempts += 1
+      api
+        .get<Order>(`${API_PATHS.orders}/my/${encodeURIComponent(ref)}`, {
+          signal: controller.signal,
+        })
+        .then((data) => {
+          if (controller.signal.aborted) return
+          if (data.status === "pending" && attempts < maxAttempts) {
+            retryTimer = setTimeout(fetchOrderStatus, 2000)
+            return
+          }
+          setOrder(data)
+          setError(null)
+          setLoading(false)
+        })
+        .catch((cause: unknown) => {
+          if (controller.signal.aborted) return
+          setError(
+            cause instanceof ApiError
+              ? cause.message
+              : "Could not verify order status from the server."
+          )
+          setLoading(false)
+        })
+    }
 
-    return () => controller.abort()
+    fetchOrderStatus()
+
+    return () => {
+      controller.abort()
+      if (retryTimer) clearTimeout(retryTimer)
+    }
   }, [ref])
 
   if (loading) {
@@ -126,7 +142,7 @@ function PaymentSuccessContent() {
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {isConfirmedPaid
-            ? "Your payment has been verified with SSLCommerz and your harvest share is reserved."
+            ? "Your payment has been verified with Stripe and your harvest share is reserved."
             : isSoldOutRefund
               ? "The remaining kilograms were claimed right before your payment completed. Your payment is recorded and marked Refund Pending."
               : "Your payment is still awaiting server-side confirmation."}

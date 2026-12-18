@@ -29,7 +29,7 @@ const REASONS = [
     icon: ShieldCheck,
     title: "Protected Payments",
     description:
-      "SSLCommerz checkout, and a failed harvest turns paid orders into refund pending.",
+      "Stripe Checkout, and a failed harvest turns paid orders into refund pending.",
   },
 ] as const
 

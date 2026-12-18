@@ -19,7 +19,7 @@ function PaymentCancelContent() {
       </span>
       <h1 className="mt-4 font-heading text-2xl">Payment Cancelled</h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        You cancelled the SSLCommerz checkout, and{" "}
+        You cancelled the Stripe checkout, and{" "}
         <strong className="text-foreground">nothing was charged</strong>.
       </p>
       {tranId ? (

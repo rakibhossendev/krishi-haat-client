@@ -39,7 +39,7 @@ interface OrderFormProps {
 /**
  * Buyer Pre-Order Form: displays read-only buyer identity, delivery fields,
  * quantity validation, live cost summary (`subtotal + delivery = total`),
- * and initiates SSLCommerz checkout via `POST /api/orders/pre-order`.
+ * and initiates Stripe Checkout via `POST /api/orders/pre-order`.
  */
 export function OrderForm({
   batch,
@@ -105,8 +105,8 @@ export function OrderForm({
       )
 
       setRedirecting(true)
-      toast.success("Pre-order created! Redirecting to SSLCommerz…")
-      window.location.assign(result.gatewayUrl)
+      toast.success("Pre-order created! Redirecting to Stripe Checkout…")
+      window.location.assign(result.checkoutUrl ?? result.gatewayUrl)
     } catch (cause: unknown) {
       if (cause instanceof ApiError && cause.status === 401) {
         router.replace(
@@ -301,9 +301,7 @@ export function OrderForm({
               {isBusy ? (
                 <>
                   <Loader2 aria-hidden className="size-4 animate-spin" />
-                  {redirecting
-                    ? "Redirecting to SSLCommerz…"
-                    : "Creating Order…"}
+                  {redirecting ? "Redirecting to Stripe…" : "Creating Order…"}
                 </>
               ) : (
                 <>
@@ -314,7 +312,7 @@ export function OrderForm({
             </Button>
             <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
               <Lock aria-hidden className="size-3.5" />
-              Secured by SSLCommerz Sandbox Checkout
+              Secured by Stripe Checkout
             </p>
           </div>
         </div>

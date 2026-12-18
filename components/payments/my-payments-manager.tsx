@@ -127,8 +127,7 @@ export function MyPaymentsManager() {
           Payment History
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Review all of your SSLCommerz pre-order transactions and payment
-          outcomes.
+          Review all of your Stripe pre-order transactions and payment outcomes.
         </p>
       </div>
 
@@ -166,7 +165,7 @@ export function MyPaymentsManager() {
         <EmptyState
           icon={CreditCard}
           title="No payments recorded yet"
-          description="Your SSLCommerz payment records will appear here after you place a pre-order."
+          description="Your Stripe payment records will appear here after you place a pre-order."
           action={
             <Link
               href="/batches"

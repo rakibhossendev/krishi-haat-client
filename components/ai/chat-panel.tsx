@@ -24,7 +24,7 @@ interface AssistantResponse {
 
 const EXAMPLE_PROMPTS = [
   "Which mango or seasonal harvest batches are currently open?",
-  "How does pre-ordering and SSLCommerz payment work on KrishiHaat?",
+  "How does pre-ordering and Stripe payment work on KrishiHaat?",
   "What are general storage tips for fresh Rajshahi mangoes?",
   "What is the minimum order quantity and delivery process?",
 ] as const

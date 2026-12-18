@@ -156,7 +156,7 @@ export function AdminTransactionsManager() {
         <div>
           <h1 className="font-heading text-2xl tracking-tight">Transactions</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Monitor all SSLCommerz payment records and total validated platform
+            Monitor all Stripe payment records and total validated platform
             revenue.
           </p>
         </div>
