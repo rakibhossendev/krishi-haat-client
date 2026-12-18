@@ -1,48 +1,41 @@
-"use client"
-
+import { memo } from "react"
+import Image from "next/image"
 import Link from "next/link"
-import { motion } from "motion/react"
 import { ArrowRight, CalendarDays, MapPin, Wheat } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
-import type { Batch } from "@/types/batch"
 import { cn } from "@/lib/utils"
+import type { Batch } from "@/types/batch"
 
 interface BatchCardProps {
   batch: Batch
-  index?: number
 }
+
+const HARVEST_DATE_FORMATTER = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+})
 
 function formatHarvestDate(isoDate: string): string {
-  return new Date(isoDate).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  })
+  const date = new Date(isoDate)
+  if (Number.isNaN(date.getTime())) return "—"
+  return HARVEST_DATE_FORMATTER.format(date)
 }
 
-export function BatchCard({ batch, index = 0 }: BatchCardProps) {
+function BatchCardComponent({ batch }: BatchCardProps) {
   const isSoldOut = batch.availableKg === 0
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.3) }}
-      whileHover={{ y: -6 }}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-shadow hover:shadow-float"
-    >
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-float motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
         {batch.image ? (
-          // Batch image hosts are unrestricted seed/upload URLs; next/image
-          // remotePatterns lands with them in the seed/image-upload phases.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={batch.image}
             alt={batch.title}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center">
@@ -52,7 +45,7 @@ export function BatchCard({ batch, index = 0 }: BatchCardProps) {
             />
           </div>
         )}
-        <span className="absolute top-3 left-3 rounded-full bg-background/90 px-2.5 py-1 text-xs font-medium text-foreground backdrop-blur-sm">
+        <span className="absolute top-3 left-3 rounded-full bg-background/95 px-2.5 py-1 text-xs font-medium text-foreground">
           {batch.category}
         </span>
         {isSoldOut ? (
@@ -122,6 +115,8 @@ export function BatchCard({ batch, index = 0 }: BatchCardProps) {
           </Link>
         </div>
       </div>
-    </motion.article>
+    </article>
   )
 }
+
+export const BatchCard = memo(BatchCardComponent)

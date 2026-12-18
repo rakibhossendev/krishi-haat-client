@@ -1,6 +1,6 @@
 import { BatchCard } from "@/components/batches/BatchCard"
-import type { Batch } from "@/types/batch"
 import { cn } from "@/lib/utils"
+import type { Batch } from "@/types/batch"
 
 interface BatchGridProps {
   batches: Batch[]
@@ -16,8 +16,8 @@ export function BatchGrid({ batches, className }: BatchGridProps) {
         className
       )}
     >
-      {batches.map((batch, index) => (
-        <BatchCard key={batch._id} batch={batch} index={index} />
+      {batches.map((batch) => (
+        <BatchCard key={batch._id} batch={batch} />
       ))}
     </div>
   )

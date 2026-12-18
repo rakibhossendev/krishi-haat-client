@@ -20,6 +20,7 @@ export interface Batch {
   status: BatchStatus
   operatorName: string
   operatorEmail: string
+  operatorDistrict?: string | null
   farmName: string
   createdAt: string
   updatedAt?: string
