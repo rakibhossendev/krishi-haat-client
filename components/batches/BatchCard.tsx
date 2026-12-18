@@ -60,7 +60,7 @@ function BatchCardComponent({ batch }: BatchCardProps) {
           <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
             {batch.cropName}
           </p>
-          <h3 className="mt-1 font-heading text-lg leading-snug">
+          <h3 className="mt-1 line-clamp-2 font-heading text-lg leading-snug">
             {batch.title}
           </h3>
         </div>
