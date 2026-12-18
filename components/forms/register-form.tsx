@@ -16,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { clearAuthToken, getAuthToken } from "@/lib/api/get-auth-token"
 import { authClient } from "@/lib/auth-client"
 import { authErrorMessage } from "@/lib/auth-errors"
 import { DISTRICTS } from "@/lib/constants"
@@ -78,10 +79,13 @@ export function RegisterForm() {
       return
     }
 
+    clearAuthToken()
+    await getAuthToken()
     toast.success("Account created! Welcome to KrishiHaat.")
     router.replace(
       selectedType === "operator" ? "/dashboard/operator" : "/dashboard/user"
     )
+    router.refresh()
   }
 
   return (

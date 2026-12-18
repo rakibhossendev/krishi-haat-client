@@ -5,6 +5,7 @@ import type { ReactNode } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { Loader2 } from "lucide-react"
 
+import { ForbiddenView } from "@/components/auth/forbidden-view"
 import { resolveRole } from "@/components/layout/UserMenu"
 import { authClient } from "@/lib/auth-client"
 
@@ -39,15 +40,10 @@ export function DashboardShell({ children }: DashboardShellProps) {
 
     if (!userId) {
       router.replace(`/login?redirect=${encodeURIComponent(pathname)}`)
-      return
     }
+  }, [isPending, userId, pathname, router])
 
-    if (!isAllowedRoute) {
-      router.replace(`/dashboard/${userRole}`)
-    }
-  }, [isPending, userId, userRole, isAllowedRoute, pathname, router])
-
-  if (isPending || !userId || !isAllowedRoute) {
+  if (isPending || !userId) {
     return (
       <div
         role="status"
@@ -57,6 +53,10 @@ export function DashboardShell({ children }: DashboardShellProps) {
         <span className="sr-only">Loading your dashboard…</span>
       </div>
     )
+  }
+
+  if (!isAllowedRoute) {
+    return <ForbiddenView dashboardHref={`/dashboard/${userRole}`} />
   }
 
   return (

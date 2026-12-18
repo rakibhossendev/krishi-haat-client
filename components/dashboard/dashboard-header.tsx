@@ -1,6 +1,6 @@
 "use client"
 
-import { Bell, ChevronDown, LogOut, UserRound } from "lucide-react"
+import { Bell, ChevronDown, Loader2, LogOut, UserRound } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
@@ -25,7 +25,7 @@ export function DashboardHeader({ role }: DashboardHeaderProps) {
   const pathname = usePathname()
   const router = useRouter()
   const { data } = authClient.useSession()
-  const signOut = useSignOut()
+  const { signOut, isSigningOut } = useSignOut()
 
   const user = data?.user
 
@@ -117,7 +117,7 @@ export function DashboardHeader({ role }: DashboardHeaderProps) {
 
             {/* Profile */}
             <DropdownMenuItem
-              onSelect={() => {
+              onClick={() => {
                 router.push("/dashboard/profile")
               }}
             >
@@ -130,12 +130,17 @@ export function DashboardHeader({ role }: DashboardHeaderProps) {
             {/* Logout */}
             <DropdownMenuItem
               variant="destructive"
-              onSelect={() => {
+              disabled={isSigningOut}
+              onClick={() => {
                 void signOut()
               }}
             >
-              <LogOut className="mr-2 size-4" />
-              Log out
+              {isSigningOut ? (
+                <Loader2 className="mr-2 size-4 animate-spin" />
+              ) : (
+                <LogOut className="mr-2 size-4" />
+              )}
+              {isSigningOut ? "Signing out…" : "Log out"}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

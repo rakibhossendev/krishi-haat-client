@@ -116,8 +116,8 @@ async function fetchEnvelope(
     throw new ApiError(NETWORK_ERROR_MESSAGE, 0)
   }
 
-  // A stale/expired JWT → drop the cache, fetch a fresh one, replay once.
-  if (response.status === 401 && token && !retriedAfterRefresh) {
+  // A missing/stale/expired JWT → drop the cache, fetch a fresh one, replay once.
+  if (response.status === 401 && !retriedAfterRefresh) {
     clearAuthToken()
     const freshToken = await getAuthToken()
     if (freshToken) {

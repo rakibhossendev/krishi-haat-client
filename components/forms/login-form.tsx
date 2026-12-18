@@ -9,6 +9,7 @@ import { toast } from "sonner"
 
 import { FormField, inputClasses } from "@/components/forms/form-field"
 import { Button } from "@/components/ui/button"
+import { clearAuthToken, getAuthToken } from "@/lib/api/get-auth-token"
 import { authClient } from "@/lib/auth-client"
 import { authErrorMessage } from "@/lib/auth-errors"
 import { loginSchema, type LoginInput } from "@/lib/schemas/auth"
@@ -69,8 +70,11 @@ export function LoginForm({ redirect }: LoginFormProps) {
       return
     }
 
+    clearAuthToken()
+    await getAuthToken()
     toast.success(`Welcome back, ${data.user.name.split(" ")[0]}!`)
     router.replace(redirect ?? dashboardForRole(data.user.role))
+    router.refresh()
   }
 
   async function handleGoogleSignIn() {

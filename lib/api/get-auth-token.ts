@@ -11,8 +11,6 @@
 const TOKEN_PATH = "/api/auth/token"
 /** Plugin default expiry is 15 min — refresh well before it lapses. */
 const TOKEN_TTL_MS = 10 * 60 * 1000
-/** No-session / network failures: retry soon without hammering the endpoint. */
-const RETRY_AFTER_MS = 30 * 1000
 
 let cachedToken: string | null = null
 let cacheExpiresAt = 0
@@ -63,6 +61,6 @@ async function fetchAuthToken(): Promise<string | null> {
   }
 
   cachedToken = null
-  cacheExpiresAt = Date.now() + RETRY_AFTER_MS
+  cacheExpiresAt = 0
   return null
 }

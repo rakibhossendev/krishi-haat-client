@@ -39,7 +39,7 @@ export function resolveRole(role: string | undefined): Role {
 
 /** Avatar + dropdown (name, role badge, dashboard link, logout) for the Navbar. */
 export function UserMenu({ user }: { user: MenuUser }) {
-  const signOut = useSignOut()
+  const { signOut, isSigningOut } = useSignOut()
   const role = resolveRole(user.role)
 
   return (
@@ -89,13 +89,14 @@ export function UserMenu({ user }: { user: MenuUser }) {
         </DropdownMenuItem>
 
         <DropdownMenuItem
+          disabled={isSigningOut}
           onClick={() => {
             void signOut()
           }}
           className="text-destructive focus:text-destructive"
         >
           <LogOut aria-hidden className="size-4" />
-          Log out
+          {isSigningOut ? "Signing out…" : "Log out"}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

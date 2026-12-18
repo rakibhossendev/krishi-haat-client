@@ -40,7 +40,7 @@ export function Navbar() {
   const pathname = usePathname()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { data: session, isPending } = authClient.useSession()
-  const signOut = useSignOut()
+  const { signOut, isSigningOut } = useSignOut()
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
@@ -167,13 +167,14 @@ export function Navbar() {
                     </Link>
                     <button
                       type="button"
-                      className="inline-flex flex-1 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent"
+                      disabled={isSigningOut}
+                      className="inline-flex flex-1 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent disabled:opacity-50"
                       onClick={() => {
                         setIsMenuOpen(false)
                         void signOut()
                       }}
                     >
-                      Log out
+                      {isSigningOut ? "Signing out…" : "Log out"}
                     </button>
                   </div>
                 </>

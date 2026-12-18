@@ -5,14 +5,20 @@ import { auth } from "@/lib/auth"
 type AppRole = "user" | "operator" | "admin"
 
 const AUTH_ROUTES = new Set(["/login", "/register"])
-const SHARED_DASHBOARD_SEGMENTS = new Set(["profile"])
-const ROLE_DASHBOARD_SEGMENTS = new Set<AppRole>(["user", "operator", "admin"])
 
 function resolveSafeRole(rawRole: unknown): AppRole {
   if (rawRole === "admin" || rawRole === "operator") {
     return rawRole
   }
   return "user"
+}
+
+function forwardWithPathname(request: NextRequest, pathname: string) {
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set("x-krishihaat-pathname", pathname)
+  return NextResponse.next({
+    request: { headers: requestHeaders },
+  })
 }
 
 function hasSessionCookie(request: NextRequest): boolean {
@@ -89,16 +95,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(ownDashboard, request.url))
   }
 
-  const segment = pathname.split("/")[2] ?? ""
-  if (SHARED_DASHBOARD_SEGMENTS.has(segment)) {
-    return NextResponse.next()
-  }
-
-  if (!ROLE_DASHBOARD_SEGMENTS.has(segment as AppRole) || segment !== role) {
-    return NextResponse.redirect(new URL(ownDashboard, request.url))
-  }
-
-  return NextResponse.next()
+  // Pass pathname to dashboard layout so unauthorized roles render HTTP 403 forbidden()
+  return forwardWithPathname(request, pathname)
 }
 
 export const config = {
