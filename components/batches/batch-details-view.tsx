@@ -20,6 +20,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
+import { OrderModal } from "@/components/forms/order-modal"
 import { StatusBadge } from "@/components/ui-mod/StatusBadge"
 import { resolveRole } from "@/components/layout/UserMenu"
 import { api } from "@/lib/api/api-client"
@@ -77,6 +78,7 @@ export function BatchDetailsView({ batchId }: BatchDetailsViewProps) {
 
   const [batch, setBatch] = useState<Batch | null>(null)
   const [isHarvestPassed, setIsHarvestPassed] = useState(false)
+  const [orderModalOpen, setOrderModalOpen] = useState(false)
   const [status, setStatus] = useState<LoadStatus>("loading")
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [refreshKey, setRefreshKey] = useState(0)
@@ -388,10 +390,7 @@ export function BatchDetailsView({ batchId }: BatchDetailsViewProps) {
                   type="button"
                   size="lg"
                   className="rounded-full px-6"
-                  onClick={() => {
-                    const orderEl = document.getElementById("pre-order-section")
-                    orderEl?.scrollIntoView({ behavior: "smooth" })
-                  }}
+                  onClick={() => setOrderModalOpen(true)}
                 >
                   <ShoppingCart aria-hidden className="size-4" />
                   Pre-order Now
@@ -400,6 +399,23 @@ export function BatchDetailsView({ batchId }: BatchDetailsViewProps) {
             </div>
           </div>
         </div>
+
+        {!isSessionPending &&
+        isLoggedIn &&
+        !isNonBuyerRole &&
+        !unavailableReason &&
+        session?.user ? (
+          <OrderModal
+            open={orderModalOpen}
+            onOpenChange={setOrderModalOpen}
+            batch={batch}
+            buyerName={session.user.name}
+            buyerEmail={session.user.email}
+            defaultPhone={session.user.phone}
+            defaultDistrict={session.user.district}
+            defaultAddress={session.user.address}
+          />
+        ) : null}
       </div>
     </section>
   )
