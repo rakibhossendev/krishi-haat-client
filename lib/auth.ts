@@ -12,6 +12,13 @@ export const auth = betterAuth({
   appName: "KrishiHaat",
   secret: env.BETTER_AUTH_SECRET,
   baseURL: env.BETTER_AUTH_URL,
+  trustedOrigins: [
+    env.BETTER_AUTH_URL,
+    ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+    ...(process.env.NODE_ENV !== "production"
+      ? ["http://localhost:3000", "http://127.0.0.1:3000"]
+      : []),
+  ],
   database: mongodbAdapter(db, { client }),
   emailAndPassword: {
     enabled: true,
